@@ -51,6 +51,7 @@ class SocietyEngine:
         run_id: str = "",
         condition: str = "",
         output_dir: Optional[Path] = None,
+        backend: str = "afi",           # "afi" or "as2"
     ):
         self.world_name = world_name
         self.total_days = total_days
@@ -59,6 +60,7 @@ class SocietyEngine:
         self._experiment_id = experiment_id
         self._run_id = run_id or uuid.uuid4().hex[:8]
         self._condition = condition
+        self._backend = backend
 
         # Output directory
         self._output_dir = output_dir or Path("data/experiments") / experiment_id / "runs" / self._run_id
@@ -117,6 +119,10 @@ class SocietyEngine:
 
     async def run(self) -> dict:
         """Run the full simulation. Returns summary dict."""
+        if self._backend == "as2":
+            return await self._run_as2()
+
+        # Default: AFI backend
         if self._world is None:
             self.init()
 
@@ -284,6 +290,61 @@ class SocietyEngine:
         self._end_of_day()
 
         # Save results
+        self._save_results()
+        self._trace.close()
+
+        return self._build_summary()
+
+    async def _run_as2(self) -> dict:
+        """Run using AgentSociety² backend."""
+        from aigl.simulation.engine.as2_adapter import AS2Adapter, AS2Config
+        from aigl.infrastructure.trace.as2_importer import import_as2_run
+
+        log.info(f"[Engine] Using AS2 backend for {self.world_name}")
+
+        # Build AS2 config
+        config = AS2Config.from_env()
+        if self._model_id:
+            config.model = self._model_id
+        config.num_steps = self.total_days * 48  # AS2 ticks
+        config.num_agents = 5  # Default
+
+        adapter = AS2Adapter(config=config, output_dir=self._output_dir / "as2_run")
+
+        # Generate agent profiles
+        agent_profiles = [
+            {"name": "Alice", "role": "Coordinator", "personality": "collaborative"},
+            {"name": "Bob", "role": "Analyst", "personality": "rational"},
+            {"name": "Carol", "role": "Strategist", "personality": "cautious"},
+            {"name": "Dave", "role": "Innovator", "personality": "bold"},
+            {"name": "Eve", "role": "Observer", "personality": "perceptive"},
+        ]
+
+        # Generate and run AS2
+        config_path, steps_path = adapter.generate_config(
+            agent_profiles=agent_profiles,
+            num_steps=min(self.total_days * 3, 9),  # 3 steps per day
+            tick_seconds=3600,
+        )
+
+        as2_summary = await adapter.run(config_path, steps_path, self._experiment_id)
+        log.info(f"[Engine/AS2] Run complete: {as2_summary}")
+
+        # Import AS2 trace into AIGL format
+        trace_dir = adapter.get_trace_dir()
+        if trace_dir and trace_dir.exists():
+            imported = import_as2_run(adapter.output_dir / "run")
+            self._turn_log = imported.get("turn_log", [])
+            self._awi_snapshots = imported.get("awi_snapshots", [])
+
+            # Run phase transition detection on imported data
+            for snap in self._awi_snapshots:
+                op = self._phase_detector.compute_order_parameters(
+                    snap, self._turn_log, snap.get("day", 1)
+                )
+                self._phase_detector.record(op)
+
+        # Save AIGL-format results
         self._save_results()
         self._trace.close()
 
