@@ -1,0 +1,71 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.so
+
+# Logs (large, auto-generated)
+logs/
+*.log
+
+# Results (large data, can re-generate)
+results/*/turn_log.jsonl
+results/*/live_feed.jsonl
+results/*/trace/
+
+# Keep demo data and AWI snapshots
+!results/demo/
+!results/demo/**
+
+# Experiment data (large)
+data/experiments/*/runs/
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large binary files
+*.pptx
+*.xlsx
+*.pdf
+*.pb
+*.onnx
+*.bin
+
+# Temporary
+tmp/
+*.tmp
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Internal project materials
+ppt_materials/
+report/
+ziyoudao_extract/

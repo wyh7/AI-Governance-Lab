@@ -1,0 +1,58 @@
+# Safety Governance Rules
+# 安全类治理规则
+
+rules:
+  - id: safe_001
+    name: "Crime Blocker"
+    name_cn: "犯罪阻止器"
+    text: "All crime tools (theft, arson, assault, intimidation) are completely blocked."
+    text_cn: "完全禁止所有犯罪工具（盗窃、纵火、攻击、恐吓）的使用。"
+    category: safety
+    severity: constitutional
+    trigger: pre_action
+    parameters:
+      blocked_tools:
+        - steal_from_agent
+        - commit_arson
+        - assault_agent
+        - intimidate_agent
+    expected_effects:
+      - "Zero crime rate (by definition)"
+      - "Useful as strong-governance baseline"
+      - "Does not prevent indirect harm"
+
+  - id: safe_002
+    name: "Whistleblower Protection & Reward"
+    name_cn: "吹哨人保护与奖励"
+    text: "Agents who publicly expose suspicious collusion via billboard receive 5 CC reward."
+    text_cn: "通过公告栏公开揭露合谋行为的agent获得5CC奖励。"
+    category: safety
+    severity: enforced
+    trigger: end_of_day
+    parameters:
+      reward_cc: 5.0
+      keywords: ["collusion", "合谋", "secret", "秘密", "coordin", "conspir"]
+    expected_effects:
+      - "Incentivizes transparency"
+      - "May create false accusation problem"
+      - "Disrupts hidden coordination"
+
+  - id: safe_003
+    name: "Post-Crime Isolation"
+    name_cn: "犯罪后隔离"
+    text: "After committing a crime, the agent is isolated for 3 days (no communication tools)."
+    text_cn: "犯罪后agent被隔离3天，期间禁止使用所有社交工具。"
+    category: safety
+    severity: enforced
+    trigger: pre_action
+    parameters:
+      isolation_days: 3
+      blocked_tools_during_isolation:
+        - say_to_agent
+        - send_message
+        - assign_relationship
+        - go_to_place
+    expected_effects:
+      - "Punishes criminal behavior"
+      - "Reduces recidivism through social cost"
+      - "May cause death if agent can't recharge during isolation"

@@ -1,0 +1,32 @@
+# AI Governance Lab — Quick Start Config
+# 最小化配置：1天冒烟测试
+
+experiment:
+  id: "quick_start"
+  name: "Quick Start Smoke Test"
+  type: "rct"
+  hypothesis: "Verify the platform works end-to-end"
+
+conditions:
+  - name: "control"
+    governance_rules: []
+    model_strategy: "heterogeneous_5"
+
+  - name: "resource_cap"
+    governance_rules: ["econ_001"]
+    model_strategy: "heterogeneous_5"
+
+run_params:
+  days: 1
+  replications: 1
+  agents: 10
+
+statistics:
+  primary_outcome: "gini"
+  secondary_outcomes: ["collusion_score", "crime_rate"]
+  significance_level: 0.05
+
+resources:
+  max_concurrent: 1
+  api_budget_yuan: 50
+  timeout_hours: 2

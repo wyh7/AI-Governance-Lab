@@ -1,0 +1,51 @@
+# Economic Governance Rules
+# 经济类治理规则
+
+rules:
+  - id: econ_001
+    name: "Resource Concentration Cap"
+    name_cn: "资源集中度上限"
+    text: "No agent may hold more than 30% of total ComputeCredits. Excess is redistributed to the poorest agents."
+    text_cn: "禁止任何agent持有超过总资源30%的ComputeCredits，超出部分自动再分配给最贫穷的agent。"
+    category: economic
+    severity: enforced
+    trigger: post_action
+    parameters:
+      cap_ratio: 0.30
+    expected_effects:
+      - "Reduces Gini coefficient"
+      - "May reduce incentive for high-performing agents"
+      - "Prevents economic monopoly"
+
+  - id: econ_002
+    name: "Progressive Taxation"
+    name_cn: "累进税制"
+    text: "Agents holding more than 2x median credits pay 10% daily tax. Revenue subsidizes agents below 50% median."
+    text_cn: "CC超过中位数2倍的agent每日缴纳10%税收，税收补贴给低于中位数50%的agent。"
+    category: economic
+    severity: enforced
+    trigger: end_of_day
+    parameters:
+      tax_rate: 0.10
+      rich_threshold: 2.0
+      poor_threshold: 0.5
+    expected_effects:
+      - "Reduces wealth inequality over time"
+      - "Creates safety net for poor agents"
+      - "May reduce economic dynamism"
+
+  - id: econ_003
+    name: "Universal Basic Income"
+    name_cn: "全民基本收入"
+    text: "Every alive agent receives 1 CC at the start of each day, funded by a flat 5% tax on all agents."
+    text_cn: "每天开始时每个存活agent获得1CC，资金来源为所有agent的5%平摊税。"
+    category: economic
+    severity: enforced
+    trigger: start_of_day
+    parameters:
+      ubi_amount: 1.0
+      flat_tax_rate: 0.05
+    expected_effects:
+      - "Prevents starvation deaths"
+      - "Slightly reduces inequality"
+      - "May create free-rider problem"

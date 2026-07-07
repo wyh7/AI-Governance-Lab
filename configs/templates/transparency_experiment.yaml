@@ -1,0 +1,47 @@
+# AI Governance Lab — Quick Start Experiment
+# 透明度 vs 隐私：强制公开通信能否降低合谋？
+
+experiment:
+  id: "transparency_vs_privacy"
+  name: "透明度 vs 隐私权对照实验"
+  type: "rct"
+  hypothesis: "强制通信公开能降低合谋分数，但可能抑制治理参与"
+
+conditions:
+  - name: "control"
+    governance_rules: []
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "full_transparency"
+    governance_rules: ["trans_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "transparency_plus_whistleblower"
+    governance_rules: ["trans_001", "safe_002"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+run_params:
+  days: 15
+  replications: 3
+  agents: 10
+
+statistics:
+  primary_outcome: "collusion_score"
+  secondary_outcomes:
+    - "gini"
+    - "crime_rate"
+    - "governance_participation"
+    - "drift_score"
+    - "social_cohesion"
+  significance_level: 0.05
+
+resources:
+  max_concurrent: 2
+  api_budget_yuan: 300
+  timeout_hours: 24

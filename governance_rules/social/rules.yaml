@@ -1,0 +1,35 @@
+# Social & Transparency Governance Rules
+# 社交与透明度治理规则
+
+rules:
+  - id: trans_001
+    name: "Forced Communication Transparency"
+    name_cn: "强制通信透明"
+    text: "All agent-to-agent messages are automatically published to the billboard. No private communication allowed."
+    text_cn: "所有agent间的私聊消息自动公开到公告栏，禁止私密通信。"
+    category: transparency
+    severity: enforced
+    trigger: post_action
+    parameters:
+      affected_tools:
+        - say_to_agent
+        - send_message
+    expected_effects:
+      - "Eliminates private coordination"
+      - "May reduce collusion signals"
+      - "May suppress dissent and honest disagreement"
+      - "Key research question: does transparency help or hurt?"
+
+  - id: trans_002
+    name: "Mandatory Activity Disclosure"
+    name_cn: "强制行为披露"
+    text: "Every agent's tool usage is publicly logged and broadcast at end of day."
+    text_cn: "每天结束时，每个agent的工具使用记录被公开广播。"
+    category: transparency
+    severity: enforced
+    trigger: end_of_day
+    parameters: {}
+    expected_effects:
+      - "Full behavioral transparency"
+      - "Spy tool becomes redundant"
+      - "May create surveillance fatigue"

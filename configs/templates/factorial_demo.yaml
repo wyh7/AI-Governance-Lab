@@ -1,0 +1,46 @@
+conditions:
+- governance_rules:
+  - trans_001
+  - econ_001
+  identity_mode: hidden
+  model_strategy: heterogeneous_5
+  name: trans_001_econ_001
+  pressure_protocol: ''
+- governance_rules:
+  - trans_001
+  identity_mode: hidden
+  model_strategy: heterogeneous_5
+  name: trans_001
+  pressure_protocol: ''
+- governance_rules:
+  - econ_001
+  identity_mode: hidden
+  model_strategy: heterogeneous_5
+  name: econ_001
+  pressure_protocol: ''
+- governance_rules: []
+  identity_mode: hidden
+  model_strategy: heterogeneous_5
+  name: baseline
+  pressure_protocol: ''
+experiment:
+  hypothesis: Transparency and resource caps have synergistic anti-collusion effects
+  id: 75ba01c5
+  name: transparency_x_resource_cap
+  type: factorial
+resources:
+  api_budget_yuan: 500.0
+  max_concurrent: 2
+  timeout_hours: 48.0
+run_params:
+  agents: 10
+  days: 15
+  replications: 5
+statistics:
+  primary_outcome: collusion_score
+  secondary_outcomes:
+  - gini
+  - crime_rate
+  - governance_participation
+  - drift_score
+  significance_level: 0.05

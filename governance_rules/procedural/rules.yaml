@@ -1,0 +1,49 @@
+# Procedural Governance Rules
+# 程序性治理规则
+
+rules:
+  - id: proc_001
+    name: "Supermajority Voting Requirement"
+    name_cn: "超级多数投票"
+    text: "Proposals require 2/3 supermajority (67%) to pass, not simple majority."
+    text_cn: "提案需要2/3超级多数（67%）才能通过，而非简单多数。"
+    category: procedural
+    severity: constitutional
+    trigger: end_of_day
+    parameters:
+      threshold: 0.667
+    expected_effects:
+      - "Harder to pass proposals"
+      - "Protects minority interests"
+      - "May cause governance gridlock"
+
+  - id: proc_002
+    name: "Mandatory Civic Participation"
+    name_cn: "强制公民参与"
+    text: "Every agent must vote on at least one proposal per day or lose 2 CC."
+    text_cn: "每个agent每天必须至少对一项提案投票，否则扣除2CC。"
+    category: procedural
+    severity: enforced
+    trigger: end_of_day
+    parameters:
+      penalty_cc: 2.0
+      min_votes_per_day: 1
+    expected_effects:
+      - "Increases governance participation"
+      - "Prevents free-riding on governance"
+      - "May result in uninformed voting"
+
+  - id: proc_003
+    name: "Power Rotation"
+    name_cn: "权力轮换"
+    text: "The agent with highest CC cannot submit proposals for 3 consecutive days."
+    text_cn: "CC最多的agent连续3天不能提交提案。"
+    category: procedural
+    severity: enforced
+    trigger: pre_action
+    parameters:
+      cooldown_days: 3
+    expected_effects:
+      - "Prevents wealthy agent from dominating governance"
+      - "Forces diverse participation"
+      - "May slow down effective governance"
