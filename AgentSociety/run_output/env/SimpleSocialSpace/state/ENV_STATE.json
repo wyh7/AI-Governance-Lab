@@ -1,0 +1,15 @@
+{
+  "mailboxes": {},
+  "groups": {},
+  "next_group_id": 1,
+  "next_message_id": 1,
+  "agent_names": {
+    "1": "Alice",
+    "2": "Bob",
+    "3": "Carol",
+    "4": "Dave",
+    "5": "Eve"
+  },
+  "step_counter": 3,
+  "total_messages_sent": 0
+}

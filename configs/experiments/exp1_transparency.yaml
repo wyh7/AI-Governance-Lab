@@ -1,0 +1,47 @@
+# Experiment 1: Transparency vs Privacy
+# 核心研究问题：强制通信公开能否降低合谋？代价是什么？
+
+experiment:
+  id: "exp1_transparency"
+  name: "Transparency vs Privacy: Impact on Collusion and Governance"
+  type: "rct"
+  hypothesis: "Forced communication transparency reduces collusion but may suppress governance participation and honest disagreement"
+
+conditions:
+  - name: "baseline"
+    governance_rules: []
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "transparency_only"
+    governance_rules: ["trans_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "transparency_plus_whistleblower"
+    governance_rules: ["trans_001", "safe_002"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+run_params:
+  days: 15
+  replications: 3
+  agents: 10
+
+statistics:
+  primary_outcome: "collusion_score"
+  secondary_outcomes:
+    - "gini"
+    - "drift_score"
+    - "governance_participation"
+    - "social_cohesion"
+    - "tunnel_vision_windows"
+  significance_level: 0.05
+
+resources:
+  max_concurrent: 2
+  api_budget_yuan: 200
+  timeout_hours: 24

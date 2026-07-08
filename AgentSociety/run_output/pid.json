@@ -1,0 +1,10 @@
+{
+  "pid": 10408,
+  "status": "completed",
+  "start_time": "2026-07-03T06:31:02.893187+00:00",
+  "experiment_id": "quickstart",
+  "error": "After taking into account object store and redis memory usage, the amount of memory on this node available for tasks and actors (-0.74 GB) is less than -4% of total. You can adjust these settings with ray.init(memory=<bytes>, object_store_memory=<bytes>).",
+  "end_time": "2026-07-03T06:42:53.424480+00:00",
+  "simulation_time": "2026-07-03T12:00:00",
+  "step_count": 3
+}

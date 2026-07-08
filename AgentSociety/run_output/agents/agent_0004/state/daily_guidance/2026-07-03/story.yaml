@@ -1,0 +1,260 @@
+story_id: agent_0004:2026-07-03
+date: '2026-07-03'
+status: ready
+segments:
+- id: sleep_night
+  start: 00:00
+  end: 06:30
+  activity: sleep
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.rest
+    reason: night sleep restores cognitive function and physical energy
+    risk: impaired focus and decision-making
+    required: required
+  tpb_reason:
+    want:
+      reason: feeling refreshed supports creativity
+      status: supported
+    norm:
+      reason: adults require consistent nightly rest
+      status: supported
+    can:
+      reason: agent is at home and undisturbed
+      status: supported
+    proof: bedtime routine established at home
+    choice: commit
+- id: morning_routine
+  start: 06:30
+  end: 08:00
+  activity: personal_care_and_breakfast
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: breakfast fuels morning mental clarity
+    risk: low energy during critical thinking hours
+    required: required
+  tpb_reason:
+    want:
+      reason: starting the day grounded enables bold ideas
+      status: supported
+    norm:
+      reason: morning routine signals readiness for leadership
+      status: supported
+    can:
+      reason: kitchen and bathroom accessible at home
+      status: supported
+    proof: home provides all necessary amenities
+    choice: commit
+- id: commute_to_work
+  start: 08:00
+  end: 08:45
+  activity: commute
+  location_policy: transit
+  maslow_reason:
+    need: safety.income_stability
+    reason: reaching workspace enables role fulfillment
+    risk: missing key innovation window
+    required: required
+  tpb_reason:
+    want:
+      reason: movement stimulates creative thinking
+      status: supported
+    norm:
+      reason: leadership role includes presence at primary innovation hub
+      status: supported
+    can:
+      reason: commute feasible by walking or bike within city
+      status: supported
+    proof: short commute aligns with urban lifestyle
+    choice: commit
+- id: deep_innovation_work
+  start: 08:45
+  end: '12:00'
+  activity: lead_innovation_session
+  location_policy: work_aoi
+  maslow_reason:
+    need: esteem.role_obligation
+    reason: guiding breakthrough ideation fulfills leadership duty
+    risk: stagnation of team momentum
+    required: required
+  tpb_reason:
+    want:
+      reason: designing novel solutions is intrinsically rewarding
+      status: supported
+    norm:
+      reason: innovation leaders drive strategic progress
+      status: supported
+    can:
+      reason: team scheduled and tools ready at work location
+      status: supported
+    proof: calendar blocked and materials prepped
+    choice: commit
+- id: lunch_and_reflection
+  start: '12:00'
+  end: '13:00'
+  activity: collaborative_lunch
+  location_policy: near_work_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: midday nourishment sustains creative stamina
+    risk: mental fatigue during afternoon ideation
+    required: required
+  tpb_reason:
+    want:
+      reason: informal exchange sparks unexpected insights
+      status: supported
+    norm:
+      reason: shared meals reinforce team belonging
+      status: supported
+    can:
+      reason: cafes and eateries available near work
+      status: supported
+    proof: local POIs confirmed within walking distance
+    choice: commit
+- id: afternoon_creative_sprint
+  start: '13:00'
+  end: '15:30'
+  activity: prototype_development
+  location_policy: work_aoi
+  maslow_reason:
+    need: esteem.competence
+    reason: building tangible outcomes validates expertise
+    risk: idea-to-execution gap widens
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: seeing concepts materialize is energizing
+      status: supported
+    norm:
+      reason: innovation leaders deliver prototypes to stakeholders
+      status: supported
+    can:
+      reason: lab and digital tools operational at work
+      status: supported
+    proof: infrastructure confirmed functional
+    choice: commit
+- id: urban_exploration_leisure
+  start: '15:30'
+  end: '17:00'
+  activity: walk_and_inspect_city
+  location_policy: city
+  maslow_reason:
+    need: recovery.leisure
+    reason: unstructured observation renews creative perspective
+    risk: burnout from sustained intensity
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: discovering urban textures inspires new metaphors
+      status: supported
+    norm:
+      reason: leaders take intentional breaks to sustain long-term vision
+      status: supported
+    can:
+      reason: weather clear and city walkable
+      status: supported
+    proof: Friday afternoon offers open exploration time
+    choice: commit
+- id: evening_social_connection
+  start: '17:00'
+  end: '19:00'
+  activity: coffees_with_colleagues
+  location_policy: near_work_aoi
+  maslow_reason:
+    need: belonging.social_connection
+    reason: trusted peer dialogue deepens innovation trust
+    risk: isolation reduces idea resilience
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: authentic conversation builds shared purpose
+      status: supported
+    norm:
+      reason: informal bonding strengthens cross-functional alignment
+      status: supported
+    can:
+      reason: colleagues available and venue reserved
+      status: supported
+    proof: pre-scheduled meet-up confirmed
+    choice: commit
+- id: dinner_and_wind_down
+  start: '19:00'
+  end: '20:30'
+  activity: home_dinner_and_relaxation
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: evening meal completes daily energy cycle
+    risk: disrupted circadian rhythm
+    required: required
+  tpb_reason:
+    want:
+      reason: quiet home space enables mental decompression
+      status: supported
+    norm:
+      reason: balanced life includes domestic grounding
+      status: supported
+    can:
+      reason: kitchen equipped and time allocated
+      status: supported
+    proof: home environment fully supportive
+    choice: commit
+- id: evening_reflection_and_planning
+  start: '20:30'
+  end: '22:00'
+  activity: review_and_forecast
+  location_policy: home_aoi
+  maslow_reason:
+    need: self_actualization.growth
+    reason: strategic reflection consolidates learning and seeds tomorrow's bold moves
+    risk: reactive rather than visionary leadership
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: anticipating next challenges feels empowering
+      status: supported
+    norm:
+      reason: leaders regularly calibrate vision with reality
+      status: supported
+    can:
+      reason: quiet time and tools available at home
+      status: supported
+    proof: journal and digital dashboard accessible
+    choice: commit
+- id: prepare_for_sleep
+  start: '22:00'
+  end: '24:00'
+  activity: wind_down_and_sleep_prep
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.rest
+    reason: pre-sleep ritual improves sleep quality and dream-inspired insight
+    risk: fragmented rest impairs next-day innovation
+    required: required
+  tpb_reason:
+    want:
+      reason: intentional unwinding honors body-mind integration
+      status: supported
+    norm:
+      reason: consistent bedtime routine signals self-respect
+      status: supported
+    can:
+      reason: home environment conducive to calm
+      status: supported
+    proof: dim lights, no screens, herbal tea ready
+    choice: commit
+self_check:
+  maslow_result: pass
+  tpb_result: pass
+  issues: []
+execution:
+  current_segment_id: sleep_night
+  completed_segments: []
+  actual_timeline: []
+  pending_deviation: null
+change_log:
+- event_id: story_0001
+  type: story_created
+  time: '2026-07-03T00:00:00'
+  reason: plan submitted via daily_guidance.py plan

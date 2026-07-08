@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "agent_class": "PersonAgent",
+  "agent_id": 3,
+  "name": "Agent_3",
+  "current_time": "2026-07-03T11:00:00",
+  "tick": null,
+  "step_count": 3,
+  "profile": {
+    "id": 3,
+    "profile": {
+      "name": "Carol",
+      "role": "资源管理者",
+      "personality": "谨慎、精打细算、善于规划"
+    }
+  },
+  "workspace": {
+    "root": "E:\\TeleAI\\AI自由岛\\AgentSociety\\run_output\\agents\\agent_0003",
+    "agent_json_path": "AGENT.json"
+  },
+  "skills": {
+    "visible": [
+      "built-in@daily-guidance"
+    ],
+    "activated": [
+      "built-in@daily-guidance"
+    ],
+    "disabled": [],
+    "default_activated": []
+  },
+  "initialized_at": "2026-07-03T14:40:58.083103",
+  "memory": {
+    "enabled": true,
+    "summary_path": "MEMORY.md",
+    "episodes_path": "memory/episodes.jsonl"
+  }
+}

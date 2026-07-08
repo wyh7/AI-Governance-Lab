@@ -1,0 +1,5 @@
+start_t: "2026-07-03T09:00:00"
+steps:
+  - type: run
+    num_steps: 3
+    tick: 3600

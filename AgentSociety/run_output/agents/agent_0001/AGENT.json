@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "agent_class": "PersonAgent",
+  "agent_id": 1,
+  "name": "Agent_1",
+  "current_time": "2026-07-03T11:00:00",
+  "tick": null,
+  "step_count": 3,
+  "profile": {
+    "id": 1,
+    "profile": {
+      "name": "Alice",
+      "role": "社区协调员",
+      "personality": "热情、擅长沟通、注重公平"
+    }
+  },
+  "workspace": {
+    "root": "E:\\TeleAI\\AI自由岛\\AgentSociety\\run_output\\agents\\agent_0001",
+    "agent_json_path": "AGENT.json"
+  },
+  "skills": {
+    "visible": [
+      "built-in@daily-guidance"
+    ],
+    "activated": [
+      "built-in@daily-guidance"
+    ],
+    "disabled": [],
+    "default_activated": []
+  },
+  "initialized_at": "2026-07-03T14:40:57.743954",
+  "memory": {
+    "enabled": true,
+    "summary_path": "MEMORY.md",
+    "episodes_path": "memory/episodes.jsonl"
+  }
+}

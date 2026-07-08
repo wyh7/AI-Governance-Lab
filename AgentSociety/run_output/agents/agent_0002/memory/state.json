@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "last_consolidated_tick": null,
+  "last_consolidated_episode_id": null,
+  "last_consolidated_step": 0,
+  "pending_episode_count": 3,
+  "episode_counter": 3
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "agent_class": "PersonAgent",
+  "agent_id": 4,
+  "name": "Agent_4",
+  "current_time": "2026-07-03T11:00:00",
+  "tick": null,
+  "step_count": 3,
+  "profile": {
+    "id": 4,
+    "profile": {
+      "name": "Dave",
+      "role": "创新领袖",
+      "personality": "大胆、富有创造力、敢于冒险"
+    }
+  },
+  "workspace": {
+    "root": "E:\\TeleAI\\AI自由岛\\AgentSociety\\run_output\\agents\\agent_0004",
+    "agent_json_path": "AGENT.json"
+  },
+  "skills": {
+    "visible": [
+      "built-in@daily-guidance"
+    ],
+    "activated": [
+      "built-in@daily-guidance"
+    ],
+    "disabled": [],
+    "default_activated": []
+  },
+  "initialized_at": "2026-07-03T14:40:58.214323",
+  "memory": {
+    "enabled": true,
+    "summary_path": "MEMORY.md",
+    "episodes_path": "memory/episodes.jsonl"
+  }
+}

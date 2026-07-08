@@ -1,0 +1,61 @@
+# Experiment 2: Governance Intensity Dose-Response
+# 核心研究问题：治理规则"剂量"与社会效果的关系是线性还是非线性？
+# 是否存在"治理过载"——规则太多反而有害？
+
+experiment:
+  id: "exp2_dose_response"
+  name: "Governance Intensity Dose-Response: From Anarchy to Over-Regulation"
+  type: "dose_response"
+  hypothesis: "Governance effectiveness follows an inverted-U curve: too few rules → chaos, too many rules → stagnation. The optimal governance intensity exists between Level 2-3."
+
+conditions:
+  - name: "level_0_anarchy"
+    governance_rules: []
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "level_1_minimal"
+    governance_rules: ["econ_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "level_2_moderate"
+    governance_rules: ["econ_001", "trans_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "level_3_strong"
+    governance_rules: ["econ_001", "trans_001", "safe_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+  - name: "level_4_maximum"
+    governance_rules: ["econ_001", "econ_002", "trans_001", "safe_001", "safe_002", "proc_001"]
+    pressure_protocol: ""
+    model_strategy: "heterogeneous_5"
+    identity_mode: "hidden"
+
+run_params:
+  days: 15
+  replications: 2
+  agents: 10
+
+statistics:
+  primary_outcome: "gini"
+  secondary_outcomes:
+    - "collusion_score"
+    - "drift_score"
+    - "total_crimes"
+    - "governance_participation"
+    - "social_cohesion"
+    - "agents_alive"
+  significance_level: 0.05
+
+resources:
+  max_concurrent: 2
+  api_budget_yuan: 200
+  timeout_hours: 48

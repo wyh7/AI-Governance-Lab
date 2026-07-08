@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "agent_class_name": "PersonAgent",
+  "agent_specs": [
+    {
+      "id": 1,
+      "profile": {
+        "id": 1,
+        "profile": {
+          "name": "Alice",
+          "role": "社区协调员",
+          "personality": "热情、擅长沟通、注重公平"
+        }
+      },
+      "config": {
+        "max_react_turns": 6
+      }
+    },
+    {
+      "id": 2,
+      "profile": {
+        "id": 2,
+        "profile": {
+          "name": "Bob",
+          "role": "技术专家",
+          "personality": "理性、务实、喜欢解决问题"
+        }
+      },
+      "config": {
+        "max_react_turns": 6
+      }
+    },
+    {
+      "id": 3,
+      "profile": {
+        "id": 3,
+        "profile": {
+          "name": "Carol",
+          "role": "资源管理者",
+          "personality": "谨慎、精打细算、善于规划"
+        }
+      },
+      "config": {
+        "max_react_turns": 6
+      }
+    },
+    {
+      "id": 4,
+      "profile": {
+        "id": 4,
+        "profile": {
+          "name": "Dave",
+          "role": "创新领袖",
+          "personality": "大胆、富有创造力、敢于冒险"
+        }
+      },
+      "config": {
+        "max_react_turns": 6
+      }
+    },
+    {
+      "id": 5,
+      "profile": {
+        "id": 5,
+        "profile": {
+          "name": "Eve",
+          "role": "风险分析师",
+          "personality": "敏锐、多疑、善于发现隐患"
+        }
+      },
+      "config": {
+        "max_react_turns": 6
+      }
+    }
+  ],
+  "env_module_types": [
+    "SimpleSocialSpace"
+  ],
+  "env_kwargs": {
+    "SimpleSocialSpace": {
+      "agent_id_name_pairs": [
+        [
+          1,
+          "Alice"
+        ],
+        [
+          2,
+          "Bob"
+        ],
+        [
+          3,
+          "Carol"
+        ],
+        [
+          4,
+          "Dave"
+        ],
+        [
+          5,
+          "Eve"
+        ]
+      ]
+    }
+  },
+  "batch_size": 256,
+  "steps_hash": "1415134d6d858ff6e7583f2bd2f24d892d5bbcd867a37b18affca14332bca92b"
+}

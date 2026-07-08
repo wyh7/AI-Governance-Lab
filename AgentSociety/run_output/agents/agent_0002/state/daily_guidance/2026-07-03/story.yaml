@@ -1,0 +1,282 @@
+story_id: agent_0002:2026-07-03
+date: '2026-07-03'
+status: ready
+segments:
+- id: sleep_night
+  start: 00:00
+  end: 07:00
+  activity: sleep
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.rest
+    reason: night sleep keeps the day physically plausible
+    risk: starting the day without rest
+    required: required
+  tpb_reason:
+    want:
+      reason: sleep supports recovery
+      status: supported
+    norm:
+      reason: sleeping at night is normal
+      status: supported
+    can:
+      reason: the agent is at home
+      status: supported
+    proof: night time at home supports sleeping
+    choice: commit
+- id: morning_routine
+  start: 07:00
+  end: 08:00
+  activity: personal_care_and_breakfast
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: breakfast provides energy for the day
+    risk: low energy and reduced focus
+    required: required
+  tpb_reason:
+    want:
+      reason: feeling refreshed and ready to work
+      status: supported
+    norm:
+      reason: morning routine is socially expected
+      status: supported
+    can:
+      reason: agent is at home with kitchen facilities
+      status: supported
+    proof: home has necessary amenities
+    choice: commit
+- id: commute_to_work
+  start: 08:00
+  end: 08:45
+  activity: commute
+  location_policy: transit
+  maslow_reason:
+    need: safety.income_stability
+    reason: getting to work ensures role obligation fulfillment
+    risk: missing work responsibilities
+    required: required
+  tpb_reason:
+    want:
+      reason: engage in meaningful technical work
+      status: supported
+    norm:
+      reason: commuting to workplace is standard practice
+      status: supported
+    can:
+      reason: transportation available and schedule permits
+      status: supported
+    proof: commute time fits within morning window
+    choice: commit
+- id: work
+  start: 08:45
+  end: '12:00'
+  activity: technical_work
+  location_policy: work_aoi
+  maslow_reason:
+    need: esteem.role_obligation
+    reason: fulfilling professional responsibilities
+    risk: job performance decline
+    required: required
+  tpb_reason:
+    want:
+      reason: solve complex problems and grow expertise
+      status: supported
+    norm:
+      reason: technical experts contribute during core hours
+      status: supported
+    can:
+      reason: access to tools, team, and tasks at work location
+      status: supported
+    proof: work location provides required resources
+    choice: commit
+- id: lunch_break
+  start: '12:00'
+  end: '13:00'
+  activity: lunch_and_rest
+  location_policy: work_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: midday meal sustains energy and concentration
+    risk: fatigue and decreased productivity
+    required: required
+  tpb_reason:
+    want:
+      reason: recharge and socialize briefly
+      status: supported
+    norm:
+      reason: taking lunch break aligns with workplace culture
+      status: supported
+    can:
+      reason: workplace has cafeteria or nearby options
+      status: supported
+    proof: lunch time is scheduled and accessible
+    choice: commit
+- id: afternoon_work
+  start: '13:00'
+  end: '17:00'
+  activity: technical_work
+  location_policy: work_aoi
+  maslow_reason:
+    need: esteem.role_obligation
+    reason: complete critical tasks and collaborate
+    risk: project delays and team impact
+    required: required
+  tpb_reason:
+    want:
+      reason: maintain flow and deliver value
+      status: supported
+    norm:
+      reason: full afternoon engagement meets role expectations
+      status: supported
+    can:
+      reason: tools, data, and colleagues available
+      status: supported
+    proof: work environment remains conducive
+    choice: commit
+- id: commute_home
+  start: '17:00'
+  end: '17:45'
+  activity: commute
+  location_policy: transit
+  maslow_reason:
+    need: safety.home_shelter
+    reason: returning home ensures safety and stability
+    risk: being stranded or unsafe
+    required: required
+  tpb_reason:
+    want:
+      reason: reconnect with personal space and family
+      status: supported
+    norm:
+      reason: evening return home is typical and expected
+      status: supported
+    can:
+      reason: transportation available post-work
+      status: supported
+    proof: commute window aligns with end of workday
+    choice: commit
+- id: evening_relaxation
+  start: '17:45'
+  end: '19:00'
+  activity: leisure_or_family_time
+  location_policy: home_aoi
+  maslow_reason:
+    need: recovery.leisure
+    reason: unwind and restore mental energy
+    risk: burnout and reduced well-being
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: enjoy downtime and hobbies
+      status: supported
+    norm:
+      reason: evening relaxation is culturally accepted
+      status: supported
+    can:
+      reason: no urgent obligations at this time
+      status: supported
+    proof: free time after commute allows for leisure
+    choice: commit
+- id: dinner
+  start: '19:00'
+  end: '20:00'
+  activity: dinner
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.food
+    reason: evening meal completes daily nutrition cycle
+    risk: hunger and poor sleep quality
+    required: required
+  tpb_reason:
+    want:
+      reason: enjoy a satisfying meal and wind down
+      status: supported
+    norm:
+      reason: family or solo dinner is normative
+      status: supported
+    can:
+      reason: kitchen and ingredients available at home
+      status: supported
+    proof: home provides full meal capability
+    choice: commit
+- id: evening_wind_down
+  start: '20:00'
+  end: '22:00'
+  activity: light_reading_or_learning
+  location_policy: home_aoi
+  maslow_reason:
+    need: self_actualization.growth
+    reason: continuous learning supports technical excellence
+    risk: stagnation in skill development
+    required: soft_required
+  tpb_reason:
+    want:
+      reason: stay current in tech fields
+      status: supported
+    norm:
+      reason: lifelong learning is valued in profession
+      status: supported
+    can:
+      reason: quiet time and resources available at home
+      status: supported
+    proof: evening offers undisturbed focus
+    choice: commit
+- id: prepare_for_sleep
+  start: '22:00'
+  end: '23:00'
+  activity: bedtime_routine
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.rest
+    reason: pre-sleep routine improves sleep onset and quality
+    risk: delayed sleep and fatigue tomorrow
+    required: required
+  tpb_reason:
+    want:
+      reason: achieve restorative sleep
+      status: supported
+    norm:
+      reason: consistent bedtime routine is health-promoting
+      status: supported
+    can:
+      reason: no conflicting evening plans
+      status: supported
+    proof: schedule permits dedicated wind-down time
+    choice: commit
+- id: sleep_night_2
+  start: '23:00'
+  end: '24:00'
+  activity: sleep
+  location_policy: home_aoi
+  maslow_reason:
+    need: physiological.rest
+    reason: second half of nightly rest supports full recovery
+    risk: inadequate total sleep
+    required: required
+  tpb_reason:
+    want:
+      reason: complete rest cycle for next day
+      status: supported
+    norm:
+      reason: overnight sleep is biologically essential
+      status: supported
+    can:
+      reason: safe, quiet home environment
+      status: supported
+    proof: home provides uninterrupted sleep conditions
+    choice: commit
+self_check:
+  maslow_result: pass
+  tpb_result: pass
+  issues: []
+execution:
+  current_segment_id: sleep_night
+  completed_segments: []
+  actual_timeline: []
+  pending_deviation: null
+change_log:
+- event_id: story_0001
+  type: story_created
+  time: '2026-07-03T00:00:00'
+  reason: plan submitted via daily_guidance.py plan

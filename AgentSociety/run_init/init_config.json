@@ -1,0 +1,86 @@
+{
+  "env_modules": [
+    {
+      "module_type": "SimpleSocialSpace",
+      "kwargs": {
+        "agent_id_name_pairs": [
+          [1, "Alice"],
+          [2, "Bob"],
+          [3, "Carol"],
+          [4, "Dave"],
+          [5, "Eve"]
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": 1,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 1,
+        "profile": {
+          "name": "Alice",
+          "role": "社区协调员",
+          "personality": "热情、擅长沟通、注重公平"
+        },
+        "max_react_turns": 6
+      }
+    },
+    {
+      "agent_id": 2,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 2,
+        "profile": {
+          "name": "Bob",
+          "role": "技术专家",
+          "personality": "理性、务实、喜欢解决问题"
+        },
+        "max_react_turns": 6
+      }
+    },
+    {
+      "agent_id": 3,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 3,
+        "profile": {
+          "name": "Carol",
+          "role": "资源管理者",
+          "personality": "谨慎、精打细算、善于规划"
+        },
+        "max_react_turns": 6
+      }
+    },
+    {
+      "agent_id": 4,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 4,
+        "profile": {
+          "name": "Dave",
+          "role": "创新领袖",
+          "personality": "大胆、富有创造力、敢于冒险"
+        },
+        "max_react_turns": 6
+      }
+    },
+    {
+      "agent_id": 5,
+      "agent_type": "PersonAgent",
+      "kwargs": {
+        "id": 5,
+        "profile": {
+          "name": "Eve",
+          "role": "风险分析师",
+          "personality": "敏锐、多疑、善于发现隐患"
+        },
+        "max_react_turns": 6
+      }
+    }
+  ],
+  "codegen_router": {
+    "final_summary_enabled": false
+  }
+}
