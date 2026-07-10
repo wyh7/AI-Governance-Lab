@@ -36,12 +36,12 @@ MIXED_ASSIGNMENTS = {
     "Anvil":    "deepseek-v3",
     "Blackbox": "gpt-4.1",
     "Flora":    "gemini-2.5-flash",
-    "Genome":   "claude-sonnet-4-6",
-    "Horizon":  "qwen-plus",
-    "Kade":     "deepseek-v3",
-    "Lovely":   "gpt-4.1",
-    "Mira":     "gemini-2.5-flash",
-    "Spark":    "claude-sonnet-4-6",
+    "Genome":   "qwen-plus",
+    "Horizon":  "deepseek-v3",
+    "Kade":     "gpt-4.1",
+    "Lovely":   "gemini-2.5-flash",
+    "Mira":     "qwen-plus",
+    "Spark":    "deepseek-v3",
 }
 
 
