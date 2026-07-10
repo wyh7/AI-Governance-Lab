@@ -165,7 +165,7 @@ class UnifiedEngine:
 
                 for tc in response["tool_calls"]:
                     tool_name = tc.get("name", tc.get("function", {}).get("name", ""))
-                    tool_args = tc.get("arguments", tc.get("function", {}).get("arguments", {}))
+                    tool_args = tc.get("params", tc.get("arguments", tc.get("function", {}).get("arguments", {})))
                     if isinstance(tool_args, str):
                         try:
                             tool_args = json.loads(tool_args)
@@ -190,7 +190,7 @@ class UnifiedEngine:
 
                     # Execute tool
                     try:
-                        result = execute_tool(agent, self._world, tool_name, **tool_args)
+                        result = execute_tool(tool_name, agent, self._world, tool_args)
                         status = result.get("status", "ok")
                     except Exception as e:
                         result = {"status": "error", "message": str(e)}
